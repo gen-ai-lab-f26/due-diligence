@@ -55,4 +55,4 @@ The student reviews the events on the calendar view, where vague or uncertain da
 
 *The one thing that sinks the product if it's wrong. Test it first.*
 
-That a student's deadlines actually live in their syllabus PDFs, and that the vague ones are few enough that fixing them by hand still saves time. Test: run one real syllabus, then check every extracted date against the syllabus itself.
+That a student's deadlines actually live in their syllabus PDFs, and that the vague ones are few enough that fixing them by hand still saves time. Test: run one real syllabus, check every extracted date against the syllabus itself, then ask the student whether the calendar is missing anything they know is due.
