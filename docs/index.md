@@ -3,7 +3,7 @@
 <!-- This file is your Product Page. Replace everything in [brackets] with your own words.
      Your page updates about a minute after you commit. Never put an API key here: this page is public. -->
 
-For a college student taking five classes: Due Diligence turns their syllabus PDFs into one calendar file, and flags vague dates instead of guessing them.
+For a college student taking five classes: Due Diligence turns their syllabus PDFs into one calendar, color-coded by class, and flags vague dates instead of guessing them.
 
 [See it work](#see-it-work) · [Try it](https://example.com) · [Code](https://github.com/gen-ai-lab-f26/due-diligence)
 
@@ -11,9 +11,9 @@ For a college student taking five classes: Due Diligence turns their syllabus PD
 
 **The person:** A college student taking five classes who loses track of deadlines scattered across different syllabi and course sites. [Name the specific classmate or roommate you will test with before December 8.]
 
-**Today:** They read each syllabus PDF and type every assignment and exam into a calendar by hand, or don't, and check Brightspace to see what's due.
+**Today:** They read each syllabus PDF and type every assignment and exam into a calendar by hand, or don't.
 
-**With Due Diligence:** They upload the syllabus PDFs, review one list of extracted deadlines, fix the flagged vague dates, and import one calendar file.
+**With Due Diligence:** They upload one or more syllabus PDFs and see every homework, project and exam on one calendar view, color-coded by class with a legend (colors they can change). They fix the flagged vague dates, then download one calendar file to import.
 
 ## See it work
 
@@ -24,10 +24,10 @@ For a college student taking five classes: Due Diligence turns their syllabus PD
 ## How it works
 
 1. The student uploads one or more syllabus PDFs.
-2. [What the AI does]
+2. The AI reads each syllabus and pulls out homework, project and exam dates.
 3. Code checks every date instead of trusting the model, and flags vague dates instead of inventing them.
-4. The student reviews the full list and resolves every flagged date. Export stays blocked until they do.
-5. One calendar file the student imports into their calendar.
+4. The student reviews the events on the calendar view, where vague or uncertain dates are flagged, and fixes or deletes each flagged one. Export stays blocked until they do.
+5. One calendar file the student downloads and imports into their calendar.
 
 ## Evidence
 
