@@ -24,7 +24,7 @@ For a college student taking five classes: Due Diligence turns their syllabus PD
 ## How it works
 
 1. The student uploads one or more syllabus PDFs.
-2. [What the AI does]
+2. The AI reads each syllabus and pulls out homework, project and exam dates.
 3. Code checks every date instead of trusting the model, and flags vague dates instead of inventing them.
 4. The student reviews the events on the calendar view, where vague or uncertain dates are flagged, and fixes or deletes each flagged one. Export stays blocked until they do.
 5. One calendar file the student downloads and imports into their calendar.

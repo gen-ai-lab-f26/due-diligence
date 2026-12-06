@@ -14,7 +14,7 @@ Keep it to one page. Write it first, then update it when testing changes your mi
 ## 2. Their workflow today, and with your product
 
 - **Today (before):** Reads each syllabus PDF and types every assignment and exam into a calendar by hand, or doesn't.
-- **With your product (after):** Uploads one or more syllabus PDFs and sees every homework, project and exam on one calendar view, color-coded by class with a legend (colors they can change). They fix the flagged vague dates, then download one calendar file to import.
+- **With your product (after):** Uploads one or more syllabus PDFs. The AI reads each syllabus and pulls out homework, project and exam dates, and the student sees them all on one calendar view, color-coded by class with a legend (colors they can change). They fix the flagged vague dates, then download one calendar file to import.
 
 ## 3. Your core claim
 
@@ -26,7 +26,7 @@ Due Diligence gets every dated deadline in a syllabus into a calendar faster tha
 
 *What your product does that pasting the problem into ChatGPT, Claude or Gemini does not.*
 
-It handles several syllabi at once, checks every date in code instead of trusting the model, flags vague dates instead of inventing them, shows everything on one calendar color-coded by class, and outputs a real calendar file instead of a chat reply. Apps like Sylly already turn syllabi into calendars; this one is built around catching what they get wrong.
+It handles several syllabi at once, checks every date in code instead of trusting the model, flags vague dates instead of inventing them, shows everything on one calendar color-coded by class, and outputs a real calendar file instead of a chat reply.
 
 ## 5. Where a person checks the AI
 
