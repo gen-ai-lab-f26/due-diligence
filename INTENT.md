@@ -14,7 +14,7 @@ Keep it to one page. Write it first, then update it when testing changes your mi
 ## 2. Their workflow today, and with your product
 
 - **Today (before):** Reads each syllabus PDF and types every assignment and exam into a calendar by hand, or doesn't.
-- **With your product (after):** Uploads one or more syllabus PDFs. The AI reads each syllabus and pulls out homework, project and exam dates, and the student sees them all on one calendar view, color-coded by class with a legend (colors they can change). They fix the flagged vague dates, then download one calendar file to import.
+- **With your product (after):** Uploads one or more syllabi (PDF or Word). The AI reads each syllabus and pulls out homework, project and exam dates, and the student sees them all on one calendar view, color-coded by class with a legend (colors they can change). They fix the flagged vague dates, then download one calendar file to import.
 
 ## 3. Your core claim
 
@@ -55,4 +55,4 @@ The student reviews the events on the calendar view, where vague or uncertain da
 
 *The one thing that sinks the product if it's wrong. Test it first.*
 
-That a student's deadlines actually live in their syllabus PDFs, and that the vague ones are few enough that fixing them by hand still saves time. Test: run one real syllabus, check every extracted date against the syllabus itself, then ask the student whether the calendar is missing anything they know is due.
+That a student's deadlines actually live in their syllabi, and that the vague ones are few enough that fixing them by hand still saves time. Test: run one real syllabus, check every extracted date against the syllabus itself, then ask the student whether the calendar is missing anything they know is due.

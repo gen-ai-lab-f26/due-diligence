@@ -31,10 +31,10 @@ Log as you go. A check you ran beats a check you planned. Never invent a result,
 
 ## 4. One real failure, and the fix
 
-- **What broke:**
-- **How we found it:**
-- **What we changed:**
-- **How we checked the fix:**
+- **What broke:** The AI didn't list the same items every time it read a syllabus. In one browser run on a real syllabus, it left out a real deadline (presentation choices due Sep 3) without any warning, which breaks our core claim.
+- **How we found it:** Uploading the Word and PDF versions of the same syllabus together gave different lists, so we sent the same text to the AI three more times and compared. Small items came and went between runs.
+- **What we changed:** The page now reads each syllabus twice at once and combines the two lists. Anything only one read found is kept and flagged for the student to check, so a missed item shows up flagged instead of disappearing. We also told the AI to read every section, including extra credit.
+- **How we checked the fix:** Four new checks in `tests/check.mjs` (18 of 18 pass), then three live browser runs on the real syllabus. The Sep 3 deadline was on the calendar in all three; in one run, a read missed it again and it appeared flagged instead of being dropped.
 
 ## 5. Known limits
 

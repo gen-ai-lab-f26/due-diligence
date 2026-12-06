@@ -1,6 +1,6 @@
 // Due Diligence: the page. Reads syllabi, asks the Worker for dates, checks them,
 // draws the calendar, and builds the calendar file once every flag is resolved.
-import * as pdfjsLib from "./vendor/pdf.min.js";
+import * as pdfjsLib from "./lib/pdf.min.js";
 import { checkEvents, mergeReads, exportBlockers, buildICS, isRealDate, FLAG_TEXT } from "./checks.js";
 
 // The Worker's address is not secret. The OpenRouter key lives only in Cloudflare.
@@ -8,7 +8,7 @@ const WORKER_URL = "https://due-diligence.venuk7349.workers.dev/";
 const MAX_CHARS = 60000; // same limit as the Worker
 const COLORS = ["#2f5bea", "#d9480f", "#2b8a3e", "#ae3ec9", "#c2255c", "#0b7285", "#e67700", "#5f3dc4"];
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = new URL("./vendor/pdf.worker.min.js", import.meta.url).href;
+pdfjsLib.GlobalWorkerOptions.workerSrc = new URL("./lib/pdf.worker.min.js", import.meta.url).href;
 
 const state = { courses: [], events: [], month: null, nextId: 1, cost: 0 };
 const $ = (id) => document.getElementById(id);
