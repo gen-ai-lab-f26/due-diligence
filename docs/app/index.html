@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Due Diligence: syllabus to calendar</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/mammoth.browser.min.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Due Diligence</h1>
+    <p>Upload your syllabi. See every deadline on one calendar, color-coded by class. Answer any question about a vague date, then download a calendar file.</p>
+  </header>
+
+  <main>
+    <section id="upload" class="card">
+      <h2>1. Upload your syllabi</h2>
+      <label class="drop" id="drop">
+        <input type="file" id="files" accept=".pdf,.docx" multiple>
+        <strong>Choose PDF or Word files</strong>
+        <span>or drop them here. One or several at once.</span>
+      </label>
+      <p class="note">Your syllabus text is sent to an AI model to find the dates. Nothing is saved after you close this page.</p>
+      <ul id="filelist"></ul>
+    </section>
+
+    <section id="results" hidden>
+      <div class="side">
+        <section class="card" id="flagged-card">
+          <h2>2. Needs your answer <span id="flag-count" class="count"></span></h2>
+          <p class="note" id="flag-help">These items have a vague or doubtful date. Fix the date, confirm it, or delete the item.</p>
+          <ul id="flagged"></ul>
+        </section>
+        <section class="card">
+          <h2>Classes</h2>
+          <ul id="legend"></ul>
+        </section>
+      </div>
+
+      <section class="card calendar-card">
+        <div class="cal-head">
+          <button id="prev" aria-label="Previous month">&larr;</button>
+          <h2 id="month-label"></h2>
+          <button id="next" aria-label="Next month">&rarr;</button>
+          <button id="add" class="secondary">+ Add event</button>
+        </div>
+        <div class="cal-grid" id="weekdays"></div>
+        <div class="cal-grid" id="calendar"></div>
+
+        <div class="export">
+          <button id="export" disabled>3. Download calendar file</button>
+          <span id="export-note"></span>
+        </div>
+        <p class="note">To import: in Google Calendar, Settings, Import &amp; export, Import. In Apple Calendar, File, Import. In Outlook, Add calendar, Upload from file.</p>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="editor">
+    <form method="dialog" id="editor-form">
+      <h2 id="editor-title">Edit event</h2>
+      <p id="editor-quote" class="quote"></p>
+      <p id="editor-flags" class="flags"></p>
+      <label>Title <input name="title" required></label>
+      <label>Class <select name="course"></select></label>
+      <div class="row">
+        <label>Date <input name="date" type="date" required></label>
+        <label>Time (optional) <input name="time" type="time"></label>
+      </div>
+      <label>Type
+        <select name="type">
+          <option value="homework">Homework</option>
+          <option value="project">Project</option>
+          <option value="exam">Exam</option>
+          <option value="quiz">Quiz</option>
+          <option value="other">Other</option>
+        </select>
+      </label>
+      <div class="row buttons">
+        <button value="delete" class="danger" id="editor-delete" formnovalidate>Delete</button>
+        <span></span>
+        <button value="cancel" class="secondary" formnovalidate>Cancel</button>
+        <button value="save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer>
+    <a href="../">About Due Diligence</a> · <span id="cost"></span>
+  </footer>
+</body>
+</html>
