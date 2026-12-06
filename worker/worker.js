@@ -25,6 +25,7 @@ Rules:
 - Never invent a date. If the syllabus gives no specific calendar date (for example "Week 7", "TBD", "end of term"), set "date" to null, "uncertain" to true, and ask the student for the date in "question".
 - If the syllabus gives no year, use the term and year it states; if you cannot tell the year, set "uncertain" to true.
 - Copy "source_quote" exactly from the syllabus text, so it can be found again.
+- Do not list regular class meetings, lectures or office hours. List a class day only if something is due, given or presented that day (for example an in-class exam or a presentation).
 - List each item once.`;
 
 function cors(origin) {
