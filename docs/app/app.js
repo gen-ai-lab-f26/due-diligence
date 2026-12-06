@@ -1,7 +1,7 @@
 // Due Diligence: the page. Reads syllabi, asks the Worker for dates, checks them,
 // draws the calendar, and builds the calendar file once every flag is resolved.
 import * as pdfjsLib from "./vendor/pdf.min.js";
-import { checkEvents, exportBlockers, buildICS, isRealDate, FLAG_TEXT } from "./checks.js";
+import { checkEvents, mergeReads, exportBlockers, buildICS, isRealDate, FLAG_TEXT } from "./checks.js";
 
 // The Worker's address is not secret. The OpenRouter key lives only in Cloudflare.
 const WORKER_URL = "https://due-diligence.venuk7349.workers.dev/";
@@ -59,11 +59,16 @@ async function processCourse(course) {
     }
     course.status = "Finding dates (about 15 seconds)...";
     renderFiles();
-    const reply = await askWorker(course.text);
-    if (typeof reply.cost_usd === "number") state.cost += reply.cost_usd;
-    if (reply.course) course.name = reply.course;
+    // Two reads at once: the AI doesn't list the same small items every time.
+    const reads = await Promise.allSettled([askWorker(course.text), askWorker(course.text)]);
+    const ok = reads.filter((r) => r.status === "fulfilled").map((r) => r.value);
+    if (!ok.length) throw reads[0].reason;
+    for (const r of ok) if (typeof r.cost_usd === "number") state.cost += r.cost_usd;
+    if (ok[0].course) course.name = ok[0].course;
+    // With only one good read, every item is marked as found once, so the student checks it.
+    const combined = mergeReads(ok[0].events, ok.length > 1 ? ok[1].events : []);
     state.events = state.events.filter((e) => e.courseId !== course.id); // a retry replaces old results
-    for (const e of checkEvents(reply.events, course.text)) {
+    for (const e of checkEvents(combined, course.text)) {
       state.events.push({ ...e, id: state.nextId++, courseId: course.id });
     }
     const n = state.events.filter((e) => e.courseId === course.id).length;

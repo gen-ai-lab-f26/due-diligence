@@ -22,6 +22,7 @@ Reply with JSON only, no other text, in exactly this shape:
              "uncertain": true or false,
              "question": "one short question for the student if uncertain, else null"}]}
 Rules:
+- Read the whole syllabus, not only the schedule table: deadlines also hide in policy, grading, assignment, presentation and extra-credit sections. Include optional and extra-credit items that have a date.
 - Never invent a date. If the syllabus gives no specific calendar date (for example "Week 7", "TBD", "end of term"), set "date" to null, "uncertain" to true, and ask the student for the date in "question".
 - If the syllabus gives no year, use the term and year it states; if you cannot tell the year, set "uncertain" to true.
 - Copy "source_quote" exactly from the syllabus text, so it can be found again.

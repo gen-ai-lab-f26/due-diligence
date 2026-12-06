@@ -14,6 +14,7 @@ export const FLAG_TEXT = {
   quote_not_found: "We couldn't find this item's wording in the syllabus. It may be made up.",
   weekday_mismatch: "The syllabus names a weekday that doesn't match this date.",
   out_of_range: "This date is far from the rest of this class's dates.",
+  one_read: "The AI found this in only one of two reads of the syllabus. Check that it's real.",
 };
 
 // Collapse spacing, case and curly quotes so a quote still matches text pulled from a PDF.
@@ -76,6 +77,7 @@ export function checkEvents(rawEvents, sourceText) {
       e.flags.push("bad_date");
     }
     if (raw?.uncertain === true && !e.flags.includes("no_date")) e.flags.push("ai_unsure");
+    if (raw?.one_read === true) e.flags.push("one_read");
     if (!e.source_quote || !source.includes(squash(e.source_quote))) e.flags.push("quote_not_found");
     if (e.date) {
       const named = weekdayInQuote(e.source_quote);
@@ -98,6 +100,49 @@ export function checkEvents(rawEvents, sourceText) {
     }
   }
   return events;
+}
+
+// ---- Combining two AI reads of the same syllabus ----
+// The AI doesn't list the same small items every time, so each syllabus is read twice.
+// Items found in both reads are kept once; items found in only one are kept and marked one_read.
+
+function words(e) {
+  const stop = new Set(["the", "a", "an", "of", "and", "to", "for", "in", "on", "by", "due", "is", "be", "your", "with", "at"]);
+  return new Set(
+    `${e?.title || ""} ${e?.source_quote || ""}`
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter((w) => w.length > 1 && !stop.has(w)),
+  );
+}
+
+function similarity(a, b) {
+  if ((a?.date || null) !== (b?.date || null)) return 0;
+  const qa = squash(a?.source_quote), qb = squash(b?.source_quote);
+  if (qa && qb && (qa.includes(qb) || qb.includes(qa))) return 1;
+  const wa = words(a), wb = words(b);
+  let shared = 0;
+  for (const w of wa) if (wb.has(w)) shared++;
+  return shared / Math.max(1, Math.min(wa.size, wb.size));
+}
+
+export function mergeReads(readA, readB) {
+  const a = Array.isArray(readA) ? readA : [];
+  const b = Array.isArray(readB) ? [...readB] : [];
+  const merged = [];
+  for (const ea of a) {
+    let best = -1, bestScore = 0.34; // at least about a third of the words in common
+    b.forEach((eb, i) => {
+      const s = similarity(ea, eb);
+      if (s > bestScore) { best = i; bestScore = s; }
+    });
+    if (best >= 0) {
+      const eb = b.splice(best, 1)[0];
+      merged.push({ ...ea, time: ea?.time || eb?.time || null, uncertain: Boolean(ea?.uncertain || eb?.uncertain) });
+    } else merged.push({ ...ea, one_read: true });
+  }
+  for (const eb of b) merged.push({ ...eb, one_read: true });
+  return merged;
 }
 
 // Export is allowed only when every event has a real date and no open flags.

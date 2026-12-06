@@ -4,7 +4,7 @@
 // a table schedule with no year, curly quotes, a vague item, and a deadline with a weekday.
 
 import assert from "node:assert/strict";
-import { checkEvents, exportBlockers, buildICS, isRealDate } from "../docs/app/checks.js";
+import { checkEvents, mergeReads, exportBlockers, buildICS, isRealDate } from "../docs/app/checks.js";
 
 const SYLLABUS = `ECON 101: Intro to Economics, Fall 2026
 Class Meets: Thursday, 3:30 to 4:45 PM
@@ -118,6 +118,35 @@ check("the calendar file refuses an event with no date", () => {
 check("real-date check handles leap years", () => {
   assert.ok(isRealDate("2028-02-29"));
   assert.ok(!isRealDate("2026-02-29"));
+});
+
+check("two reads: the same item in different words is kept once, with no flag", () => {
+  // Wording taken from two real runs on the same syllabus.
+  const read1 = [ok({ title: "Presentation choices due", date: "2026-09-03", source_quote: "please let me know your choices by email or at our first class on Thursday September 3." })];
+  const read2 = [ok({ title: "Tell professor presentation choices", date: "2026-09-03", time: "15:30", source_quote: "let me know your choices by email or at our first class on Thursday September 3" })];
+  const merged = mergeReads(read1, read2);
+  assert.equal(merged.length, 1);
+  assert.equal(merged[0].time, "15:30");
+  assert.ok(!merged[0].one_read);
+});
+
+check("two reads: an item found only once is kept and flagged", () => {
+  const read1 = [ok({ title: "Final paper", date: "2026-12-14", source_quote: "Final Paper due Monday, December 14, by 9:30 AM" }), ok()];
+  const read2 = [ok({ title: "Professional Manifesto (final paper) due", date: "2026-12-14", source_quote: "Final Paper due Monday, December 14" })];
+  const merged = mergeReads(read1, read2);
+  assert.equal(merged.length, 2);
+  const [e] = checkEvents(merged.filter((m) => m.one_read), SYLLABUS);
+  assert.ok(e.flags.includes("one_read"));
+});
+
+check("two reads: two different items on the same day stay separate", () => {
+  const read = [ok({ title: "Problem Set 2" }), ok({ title: "Quiz 4 on elasticity", source_quote: "Quiz 4 on elasticity" })];
+  assert.equal(mergeReads(read, read).length, 2);
+});
+
+check("two reads: if one read failed, everything is flagged to check", () => {
+  const merged = mergeReads([ok()], []);
+  assert.ok(merged.every((m) => m.one_read));
 });
 
 console.log(`\nAll ${passed} checks passed.`);
