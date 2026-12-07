@@ -55,7 +55,7 @@ The AI didn't list the same items every time it read a syllabus. In one run on a
 
 **Per run:** $0.0035 to $0.0037 per syllabus (two AI reads), measured from the cost OpenRouter reports for each call, over three live runs on a real syllabus. A chat question costs $0.00006 to $0.0003.
 
-**At 50 users:** [Your estimate for a week of real use.]
+**At 50 users:** Assuming each student uploads 5 syllabi once a semester and asks 10 chat questions a week: about $0.91 to $1.08 of AI in the week everyone uploads, then $0.03 to $0.15 a week for chat. Hosting is $0 on the free plans of GitHub Pages and Cloudflare Workers, far under their limits. Chat costs were measured on small calendars, so real ones are likely higher.
 
 ## Our call
 

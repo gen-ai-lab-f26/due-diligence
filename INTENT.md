@@ -38,8 +38,13 @@ The student reviews the events on the calendar view, where vague or uncertain da
 
 *Run it ten times and divide. In your cube, compare the "On me" credit before and after.*
 
-- **Cost per run:** `$`
-- **How you measured it:**
+- **Cost per run:** `$0.0035 to $0.0037` per syllabus (two AI reads); `$0.00006 to $0.0003` per chat question.
+- **How you measured it:** The cost OpenRouter reports for each call, over three live runs of a real syllabus through the app and several chat questions (see `TEST_LOG.md`). Three runs, not ten.
+- **At 50 users, per month:** Assuming each student uploads 5 syllabi once a semester and asks 10 chat questions a week:
+  - AI, in the month students upload: about $1.00 to $1.57 (250 syllabi, $0.88 to $0.93, plus about 2,150 chat questions, $0.13 to $0.65).
+  - AI, other months: about $0.13 to $0.65 (chat only).
+  - Hosting: $0. GitHub Pages and Cloudflare Workers' free plan. The Worker would get roughly 300 requests a day in the busiest week, against a free limit of 100,000 a day; the app is about 2.2 MB per visit, against GitHub Pages' soft limit of 100 GB a month.
+  - Caveat: chat costs were measured on small calendars (1 to 4 events). A full five-class calendar sends more events with each question, so real chat costs are likely higher.
 
 ## 7. Your first 50 users
 
