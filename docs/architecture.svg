@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1553" viewBox="0 0 1280 1553" font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<title>Due Diligence: how it works</title>
+<rect width="1280" height="1553" fill="#f6f7f9"/>
+<text x="40" y="44" font-size="22" font-weight="700" fill="#1d2330">Due Diligence: how a syllabus becomes a calendar</text>
+<line x1="130" y1="150" x2="130" y2="1493" stroke="#5d6576" stroke-width="2" stroke-dasharray="2 6" opacity="0.6"/>
+<line x1="470" y1="150" x2="470" y2="1493" stroke="#2f5bea" stroke-width="2" stroke-dasharray="2 6" opacity="0.6"/>
+<line x1="830" y1="150" x2="830" y2="1493" stroke="#d9480f" stroke-width="2" stroke-dasharray="2 6" opacity="0.6"/>
+<line x1="1140" y1="150" x2="1140" y2="1493" stroke="#2b8a3e" stroke-width="2" stroke-dasharray="2 6" opacity="0.6"/>
+<rect x="20.0" y="74" width="220" height="70" rx="10" fill="#5d6576"/>
+<text x="130" y="98.0" font-size="15" text-anchor="middle" font-weight="700" fill="#ffffff">Student</text>
+<text x="130" y="117.0" font-size="11.5" text-anchor="middle" font-weight="400" fill="#ffffff">Uses the app in</text>
+<text x="130" y="131.9" font-size="11.5" text-anchor="middle" font-weight="400" fill="#ffffff">any web browser</text>
+<rect x="320.0" y="74" width="300" height="70" rx="10" fill="#2f5bea"/>
+<text x="470" y="98.0" font-size="15" text-anchor="middle" font-weight="700" fill="#ffffff">The app (in the browser)</text>
+<text x="470" y="117.0" font-size="11.5" text-anchor="middle" font-weight="400" fill="#ffffff">docs/app/ on GitHub Pages</text>
+<text x="470" y="131.9" font-size="11.5" text-anchor="middle" font-weight="400" fill="#ffffff">HTML + JavaScript, runs on the student's device</text>
+<rect x="680.0" y="74" width="300" height="70" rx="10" fill="#d9480f"/>
+<text x="830" y="98.0" font-size="15" text-anchor="middle" font-weight="700" fill="#ffffff">Cloudflare Worker</text>
+<text x="830" y="117.0" font-size="11.5" text-anchor="middle" font-weight="400" fill="#ffffff">worker/worker.js</text>
+<text x="830" y="131.9" font-size="11.5" text-anchor="middle" font-weight="400" fill="#ffffff">Holds the OpenRouter key as a secret</text>
+<rect x="1030.0" y="74" width="220" height="70" rx="10" fill="#2b8a3e"/>
+<text x="1140" y="98.0" font-size="15" text-anchor="middle" font-weight="700" fill="#ffffff">OpenRouter + AI model</text>
+<text x="1140" y="117.0" font-size="11.5" text-anchor="middle" font-weight="400" fill="#ffffff">openrouter.ai</text>
+<text x="1140" y="131.9" font-size="11.5" text-anchor="middle" font-weight="400" fill="#ffffff">anthropic/claude-haiku-5.5</text>
+<line x1="30" y1="180" x2="1250" y2="180" stroke="#c5ccd8" stroke-width="1"/>
+<rect x="30" y="167" width="171.6" height="26" rx="13" fill="#1d2330"/>
+<text x="42" y="185.0" font-size="13" text-anchor="start" font-weight="700" fill="#ffffff">A. Reading syllabi</text>
+<line x1="134" y1="230" x2="460" y2="230" stroke="#1d2330" stroke-width="2"/>
+<path d="M468,230 L458,224 L458,236 Z" fill="#1d2330"/>
+<text x="300.0" y="222.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1d2330">1. Upload syllabi (PDF or Word, one or several)</text>
+<rect x="270.0" y="248" width="400" height="64" rx="8" fill="#ffffff" stroke="#2f5bea" stroke-width="1.5"/>
+<text x="282.0" y="268.0" font-size="13" text-anchor="start" font-weight="700" fill="#2f5bea">2. Read the text on the device</text>
+<text x="282.0" y="286.0" font-size="12.5" text-anchor="start" font-weight="400" fill="#1d2330">PDF: pdf.js   ·   Word: mammoth</text>
+<text x="282.0" y="302.2" font-size="12.5" text-anchor="start" font-weight="400" fill="#1d2330">Stops early if there's no text (a scan) or over 60,000 characters</text>
+<line x1="474" y1="364" x2="820" y2="364" stroke="#1d2330" stroke-width="2"/>
+<path d="M828,364 L818,358 L818,370 Z" fill="#1d2330"/>
+<text x="650.0" y="340.4" font-size="13" text-anchor="middle" font-weight="400" fill="#1d2330">3. POST { text } for each syllabus,</text>
+<text x="650.0" y="357.3" font-size="13" text-anchor="middle" font-weight="400" fill="#1d2330">sent twice at the same time</text>
+<rect x="615.0" y="382" width="430" height="81" rx="8" fill="#ffffff" stroke="#d9480f" stroke-width="1.5"/>
+<text x="627.0" y="402.0" font-size="13" text-anchor="start" font-weight="700" fill="#d9480f">4. Guard the key</text>
+<text x="627.0" y="420.0" font-size="12.5" text-anchor="start" font-weight="400" fill="#1d2330">Only allowed sites: the two GitHub Pages addresses + localhost</text>
+<text x="627.0" y="436.2" font-size="12.5" text-anchor="start" font-weight="400" fill="#1d2330">Rejects empty or oversized text</text>
+<text x="627.0" y="452.5" font-size="12.5" text-anchor="start" font-weight="400" fill="#1d2330">Adds OPENROUTER_API_KEY (Cloudflare secret, never in the repo)</text>
+<line x1="834" y1="515" x2="1130" y2="515" stroke="#1d2330" stroke-width="2"/>
+<path d="M1138,515 L1128,509 L1128,521 Z" fill="#1d2330"/>
+<text x="985.0" y="491.4" font-size="13" text-anchor="middle" font-weight="400" fill="#1d2330">5. Syllabus + instructions: list dated items</text>
+<text x="985.0" y="508.3" font-size="13" text-anchor="middle" font-weight="400" fill="#1d2330">as JSON, quote the source, never invent a date</text>
+<line x1="1136" y1="571" x2="840" y2="571" stroke="#2b8a3e" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M832,571 L842,565 L842,577 Z" fill="#2b8a3e"/>
+<text x="985.0" y="547.4" font-size="13" text-anchor="middle" font-weight="400" fill="#1d2330">6. JSON events: title, type, date, time,</text>
+<text x="985.0" y="564.3" font-size="13" text-anchor="middle" font-weight="400" fill="#1d2330">source quote, uncertain, question  + cost</text>
+<line x1="826" y1="619" x2="480" y2="619" stroke="#d9480f" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M472,619 L482,613 L482,625 Z" fill="#d9480f"/>
+<text x="650.0" y="611.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1d2330">7. Parsed events + cost of the call</text>
+<rect x="235.0" y="637" width="470" height="115" rx="8" fill="#ffffff" stroke="#2f5bea" stroke-width="1.5"/>
+<text x="247.0" y="657.0" font-size="13" text-anchor="start" font-weight="700" fill="#2f5bea">8. Code checks the AI's work (docs/app/checks.js)</text>
+<text x="247.0" y="675.0" font-size="12.5" text-anchor="start" font-weight="400" fill="#1d2330">Combine the two reads: items only one read found are flagged</text>
+<text x="247.0" y="691.2" font-size="12.5" text-anchor="start" font-weight="400" fill="#1d2330">Date must exist  ·  weekday must match the syllabus wording</text>
+<text x="247.0" y="707.5" font-size="12.5" text-anchor="start" font-weight="400" fill="#1d2330">Quote must really be in the syllabus text (else: maybe made up)</text>
+<text x="247.0" y="723.8" font-size="12.5" text-anchor="start" font-weight="400" fill="#1d2330">Flags dates far from the class's other dates  ·  drops duplicates</text>
+<text x="247.0" y="740.0" font-size="12.5" text-anchor="start" font-weight="400" fill="#1d2330">No specific date ("Week 7", "TBD") or AI unsure: flagged</text>
+<line x1="466" y1="804" x2="140" y2="804" stroke="#2f5bea" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M132,804 L142,798 L142,810 Z" fill="#2f5bea"/>
+<text x="300.0" y="780.4" font-size="13" text-anchor="middle" font-weight="400" fill="#1d2330">9. Color-coded calendar + legend,</text>
+<text x="300.0" y="797.3" font-size="13" text-anchor="middle" font-weight="400" fill="#1d2330">"Needs your answer" list</text>
+<line x1="134" y1="854" x2="460" y2="854" stroke="#1d2330" stroke-width="2"/>
+<path d="M468,854 L458,848 L458,860 Z" fill="#1d2330"/>
+<text x="300.0" y="830.4" font-size="13" text-anchor="middle" font-weight="400" fill="#1d2330">10. Human check: fix, confirm or</text>
+<text x="300.0" y="847.3" font-size="13" text-anchor="middle" font-weight="400" fill="#1d2330">delete each flagged date</text>
+<line x1="466" y1="904" x2="140" y2="904" stroke="#2f5bea" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M132,904 L142,898 L142,910 Z" fill="#2f5bea"/>
+<text x="300.0" y="880.4" font-size="13" text-anchor="middle" font-weight="400" fill="#1d2330">11. Export unlocks only when nothing is</text>
+<text x="300.0" y="897.3" font-size="13" text-anchor="middle" font-weight="400" fill="#1d2330">flagged: .ics file, optional reminders</text>
+<line x1="30" y1="954" x2="1250" y2="954" stroke="#c5ccd8" stroke-width="1"/>
+<rect x="30" y="941" width="196.2" height="26" rx="13" fill="#1d2330"/>
+<text x="42" y="959.0" font-size="13" text-anchor="start" font-weight="700" fill="#ffffff">B. Asking about dates</text>
+<line x1="134" y1="1004" x2="460" y2="1004" stroke="#1d2330" stroke-width="2"/>
+<path d="M468,1004 L458,998 L458,1010 Z" fill="#1d2330"/>
+<text x="300.0" y="996.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1d2330">12a. Quick button: next 7 / 14 / 30 days</text>
+<rect x="260.0" y="1022" width="420" height="47" rx="8" fill="#ffffff" stroke="#2f5bea" stroke-width="1.5"/>
+<text x="272.0" y="1042.0" font-size="13" text-anchor="start" font-weight="700" fill="#2f5bea">Answered in code from the calendar</text>
+<text x="272.0" y="1060.0" font-size="12.5" text-anchor="start" font-weight="400" fill="#1d2330">No AI call, so nothing can be invented. Counts unchecked items.</text>
+<line x1="134" y1="1115" x2="460" y2="1115" stroke="#1d2330" stroke-width="2"/>
+<path d="M468,1115 L458,1109 L458,1121 Z" fill="#1d2330"/>
+<text x="300.0" y="1107.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1d2330">12b. Typed question</text>
+<line x1="474" y1="1165" x2="820" y2="1165" stroke="#1d2330" stroke-width="2"/>
+<path d="M828,1165 L818,1159 L818,1171 Z" fill="#1d2330"/>
+<text x="650.0" y="1141.4" font-size="13" text-anchor="middle" font-weight="400" fill="#1d2330">POST { mode: "chat", question, today,</text>
+<text x="650.0" y="1158.3" font-size="13" text-anchor="middle" font-weight="400" fill="#1d2330">events }   (no syllabus text)</text>
+<line x1="834" y1="1215" x2="1130" y2="1215" stroke="#1d2330" stroke-width="2"/>
+<path d="M1138,1215 L1128,1209 L1128,1221 Z" fill="#1d2330"/>
+<text x="985.0" y="1191.4" font-size="13" text-anchor="middle" font-weight="400" fill="#1d2330">Event list + rule: answer only</text>
+<text x="985.0" y="1208.3" font-size="13" text-anchor="middle" font-weight="400" fill="#1d2330">from it, never invent</text>
+<line x1="1136" y1="1261" x2="840" y2="1261" stroke="#2b8a3e" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M832,1261 L842,1255 L842,1267 Z" fill="#2b8a3e"/>
+<text x="985.0" y="1253.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1d2330">Answer text + cost</text>
+<line x1="826" y1="1307" x2="480" y2="1307" stroke="#d9480f" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M472,1307 L482,1301 L482,1313 Z" fill="#d9480f"/>
+<text x="650.0" y="1299.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1d2330">Answer</text>
+<line x1="466" y1="1353" x2="140" y2="1353" stroke="#2f5bea" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M132,1353 L142,1347 L142,1359 Z" fill="#2f5bea"/>
+<text x="300.0" y="1329.4" font-size="13" text-anchor="middle" font-weight="400" fill="#1d2330">Shown as "AI answer, check it</text>
+<text x="300.0" y="1346.3" font-size="13" text-anchor="middle" font-weight="400" fill="#1d2330">against the calendar"</text>
+<rect x="230.0" y="1389" width="480" height="64" rx="8" fill="#ffffff" stroke="#2f5bea" stroke-width="1.5"/>
+<text x="242.0" y="1409.0" font-size="13" text-anchor="start" font-weight="700" fill="#2f5bea">Saved only in this browser (localStorage)</text>
+<text x="242.0" y="1427.0" font-size="12.5" text-anchor="start" font-weight="400" fill="#1d2330">Settings, class names and colors, events. Not saved: files or syllabus text.</text>
+<text x="242.0" y="1443.2" font-size="12.5" text-anchor="start" font-weight="400" fill="#1d2330">"Clear all my data" in Settings removes it.</text>
+<line x1="40" y1="1513" x2="90" y2="1513" stroke="#1d2330" stroke-width="2"/>
+<text x="100" y="1517.0" font-size="12.5" text-anchor="start" font-weight="400" fill="#1d2330">request</text>
+<line x1="180" y1="1513" x2="230" y2="1513" stroke="#1d2330" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="240" y="1517.0" font-size="12.5" text-anchor="start" font-weight="400" fill="#1d2330">response</text>
+<text x="1240" y="1517.0" font-size="12" text-anchor="end" font-weight="400" fill="#5d6576">Cost measured in testing: about $0.0036 per syllabus (two reads); chat under $0.001 per question. See TEST_LOG.md.</text>
+</svg>

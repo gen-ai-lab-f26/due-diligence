@@ -4,16 +4,16 @@ Your agent reads this file first. Keep it short and current.
 
 ## Project
 
-- **What this builds:** [One or two sentences]
+- **What this builds:** Due Diligence, a web page where a student uploads syllabi (PDF or Word) and gets every deadline on one color-coded calendar, with vague dates flagged, then downloads a calendar file.
 - **Who it's for:** see `INTENT.md`
-- **Stack:** [For example: Python 3.12, one HTML page, the OpenRouter API]
+- **Stack:** One static page in `docs/app/` (plain HTML and JavaScript, pdf.js and mammoth in `docs/app/lib/`), served by GitHub Pages. A Cloudflare Worker (`worker/worker.js`) holds the OpenRouter key and calls the model. Setup: `worker/SETUP.md`.
 - **Product Page:** `docs/index.md`, plain Markdown that GitHub Pages turns into the team's public page. Fill it only with facts from `INTENT.md` and `TEST_LOG.md`, and leave a [bracket] where the team has no answer yet.
 
 ## Commands
 
-- **Install:** `[For example: python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt]`
-- **Run:** `[For example: python app.py]`
-- **Check:** `[For example: python tests/check.py]`
+- **Install:** nothing for the page. Node 18 or later for the checks.
+- **Run:** `cd docs && python3 -m http.server 8000`, then open http://localhost:8000/app/ (the Worker allows this address).
+- **Check:** `node tests/check.mjs`
 
 ## Rules
 
