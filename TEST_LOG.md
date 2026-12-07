@@ -7,7 +7,7 @@ Log as you go. A check you ran beats a check you planned. Never invent a result,
 *The easy option your product has to beat: doing it by hand, or pasting it into a plain AI chat.*
 
 - **Baseline we used:** Pasting the same syllabus into a plain AI chat with the prompt: "List every deadline in this syllabus (homework, projects, papers, quizzes, exams, presentations) with its date and time." Run once on the real syllabus and once on the synthetic break-it syllabus (check 5), on 2026-12-07, each in a fresh chat.
-- **Model or tool:** [Which chatbot and model]
+- **Model or tool:** ChatGPT
 
 ## 2. Checks (at least five, one meant to break it)
 
