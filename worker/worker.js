@@ -61,32 +61,23 @@ export default {
     if (!allowed) return reply({ error: "This site is not allowed to use this Worker." }, 403, origin);
     if (!env.OPENROUTER_API_KEY) return reply({ error: "The Worker has no OPENROUTER_API_KEY secret yet." }, 500, origin);
 
-    let text;
+    let body;
     try {
-      ({ text } = await request.json());
+      body = await request.json();
     } catch {
       return reply({ error: "Send JSON like {\"text\": \"...\"}." }, 400, origin);
     }
+    if (body?.mode === "chat") return chat(body, env, origin);
+
+    const text = body?.text;
     if (typeof text !== "string" || !text.trim()) return reply({ error: "No syllabus text was sent." }, 400, origin);
     if (text.length > MAX_CHARS) return reply({ error: `Syllabus text is over ${MAX_CHARS} characters.` }, 413, origin);
 
-    const ai = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-      method: "POST",
-      headers: { "Authorization": `Bearer ${env.OPENROUTER_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: env.MODEL || DEFAULT_MODEL,
-        temperature: 0,
-        usage: { include: true }, // asks OpenRouter to report the cost of this call
-        messages: [
-          { role: "system", content: SYSTEM_PROMPT },
-          { role: "user", content: `Today is ${new Date().toISOString().slice(0, 10)}.\n\nSYLLABUS:\n${text}` },
-        ],
-      }),
-    });
-    const data = await ai.json().catch(() => null);
-    if (!ai.ok || !data?.choices?.[0]) {
-      return reply({ error: "The AI request failed.", detail: data?.error?.message || `HTTP ${ai.status}` }, 502, origin);
-    }
+    const { data, error } = await callModel(env, [
+      { role: "system", content: SYSTEM_PROMPT },
+      { role: "user", content: `Today is ${new Date().toISOString().slice(0, 10)}.\n\nSYLLABUS:\n${text}` },
+    ]);
+    if (error) return reply(error, 502, origin);
 
     const content = data.choices[0].message.content || "";
     const json = content.slice(content.indexOf("{"), content.lastIndexOf("}") + 1);
@@ -99,3 +90,51 @@ export default {
     return reply({ ...parsed, model: data.model, cost_usd: data.usage?.cost ?? null }, 200, origin);
   },
 };
+
+async function callModel(env, messages) {
+  const ai = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+    method: "POST",
+    headers: { "Authorization": `Bearer ${env.OPENROUTER_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: env.MODEL || DEFAULT_MODEL,
+      temperature: 0,
+      usage: { include: true }, // asks OpenRouter to report the cost of this call
+      messages,
+    }),
+  });
+  const data = await ai.json().catch(() => null);
+  if (!ai.ok || !data?.choices?.[0]) {
+    return { error: { error: "The AI request failed.", detail: data?.error?.message || `HTTP ${ai.status}` } };
+  }
+  return { data };
+}
+
+// ---- Chat: questions about the student's own calendar ----
+// The page sends only the event list (never the syllabi). The model answers from that list alone.
+
+const MAX_QUESTION = 500;
+const MAX_EVENTS = 400;
+
+const CHAT_PROMPT = `You answer a college student's questions about their own deadlines.
+You get today's date and their calendar as a JSON list of events (course, title, type, date as YYYY-MM-DD, time as HH:MM or null, flagged: true if the date still needs the student's check).
+Rules:
+- Answer only from the events list. Never invent an event, date, time or course. If the list doesn't answer the question, say so.
+- Write dates with the weekday, for example "Mon, Dec 14", and include the course.
+- If a relevant event is flagged or has no date, say it still needs a date check.
+- Keep it short: a sentence or a short list. Plain text, no markdown tables.`;
+
+async function chat(body, env, origin) {
+  const question = typeof body.question === "string" ? body.question.trim() : "";
+  if (!question) return reply({ error: "No question was sent." }, 400, origin);
+  if (question.length > MAX_QUESTION) return reply({ error: `Questions are limited to ${MAX_QUESTION} characters.` }, 413, origin);
+  const events = Array.isArray(body.events) ? body.events.slice(0, MAX_EVENTS) : [];
+  const today = /^\d{4}-\d{2}-\d{2}$/.test(body.today || "") ? body.today : new Date().toISOString().slice(0, 10);
+
+  const { data, error } = await callModel(env, [
+    { role: "system", content: CHAT_PROMPT },
+    { role: "user", content: `Today is ${today}.\n\nEVENTS:\n${JSON.stringify(events)}\n\nQUESTION:\n${question}` },
+  ]);
+  if (error) return reply(error, 502, origin);
+  const answer = (data.choices[0].message.content || "").trim();
+  return reply({ answer, model: data.model, cost_usd: data.usage?.cost ?? null }, 200, origin);
+}
