@@ -31,15 +31,17 @@ For a college student taking five classes: Due Diligence turns their syllabi (PD
 
 ## Evidence
 
-Baseline: [doing it by hand, or a plain AI chat]. The full log is in [TEST_LOG.md](https://github.com/gen-ai-lab-f26/due-diligence/blob/main/TEST_LOG.md).
+Baseline: a plain AI chat ([which chatbot and model]), asked to "list every deadline in this syllabus with its date and time." The full log is in [TEST_LOG.md](https://github.com/gen-ai-lab-f26/due-diligence/blob/main/TEST_LOG.md).
 
 | Check | Baseline | Due Diligence |
 | --- | --- | --- |
-| [Check 1] | [Pass or fail] | [Pass or fail] |
-| [Check 2] | [Pass or fail] | [Pass or fail] |
-| [Check 3] | [Pass or fail] | [Pass or fail] |
-| [Check 4] | [Pass or fail] | [Pass or fail] |
-| [Check 5, meant to break it] | [Pass or fail] | [Pass or fail] |
+| Finds every dated deadline (real syllabus) | Pass | Pass |
+| Flags a vague item instead of guessing (real syllabus) | Partial: spread "in-class writing" across every class date | Pass: one flagged item with a question |
+| Adds nothing that isn't in the syllabus (real syllabus) | Partial: added a time zone ("EST") the syllabus doesn't give | Pass: every quoted line found in the syllabus |
+| Ends up in a calendar | Fail: text only, typed in by hand | Pass: calendar file download |
+| Meant to break it: made-up syllabus with a wrong weekday, a wrong year, vague dates and a hidden deadline | Pass: found all 7 and listed every problem | Pass: found all 7, flagged every problem, blocked export |
+
+On the break-it syllabus, the plain chat spotted the traps as well as we did, and handled the wrong year more cleanly: our two AI reads disagreed on the year, so the student saw two flagged "Final exam" entries. Where Due Diligence wins is what happens next: a calendar instead of text, and export blocked until every flag is answered.
 
 ### Outside testers
 
@@ -47,11 +49,11 @@ Baseline: [doing it by hand, or a plain AI chat]. The full log is in [TEST_LOG.m
 
 ### What broke, and what we changed
 
-[One real failure, how you found it, and the fix.]
+The AI didn't list the same items every time it read a syllabus. In one run on a real syllabus, it silently left out a real deadline (presentation choices due Sep 3). We found it when the Word and PDF versions of the same syllabus gave different lists, then confirmed it by sending the same text three more times. The fix: the app now reads each syllabus twice at once and combines the lists, and anything only one read found is kept and flagged for the student. In three live runs after the fix, the Sep 3 deadline was on the calendar every time; in one, a read missed it again and it showed up flagged instead of disappearing.
 
 ## What it costs
 
-**Per run:** [$0.00], measured by [how you measured it].
+**Per run:** $0.0035 to $0.0037 per syllabus (two AI reads), measured from the cost OpenRouter reports for each call, over three live runs on a real syllabus. A chat question costs $0.00006 to $0.0003.
 
 **At 50 users:** [Your estimate for a week of real use.]
 
@@ -73,10 +75,10 @@ Baseline: [doing it by hand, or a plain AI chat]. The full log is in [TEST_LOG.m
 
 ### Final demo · December 8
 
-[What shipped, and what you would do next.]
+What shipped: a web app where a student uploads one or more syllabi (PDF or Word), the AI reads each one twice through a Cloudflare Worker that keeps the API key secret, and code checks every date before it lands on a color-coded calendar. Flagged dates must be answered before the calendar file can be downloaded. It also has a chat box for upcoming dates, dark mode and other settings, and saves the calendar in the browser. [What you would do next.]
 
 ## Who did what
 
 Nevan Samaraweera (solo): [what you owned].
 
-Models and tools used: [List them.]
+Models and tools used: Claude Haiku 5.5 (`anthropic/claude-haiku-5.5`) through OpenRouter for reading syllabi and the chat; Cloudflare Workers to hold the API key; GitHub Pages for hosting; pdf.js and mammoth to read PDF and Word files in the browser; Claude Code as the coding agent; [the chatbot used for the baseline].
