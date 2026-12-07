@@ -1,20 +1,80 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="system">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Due Diligence: syllabus to calendar</title>
+  <title>Due Diligence: every syllabus deadline on one calendar</title>
+  <script>
+    // Apply the saved theme before the page draws, so dark mode doesn't flash white.
+    try { document.documentElement.dataset.theme = JSON.parse(localStorage.getItem("due-diligence-v1")).settings.theme || "system"; } catch {}
+  </script>
   <link rel="stylesheet" href="style.css">
   <script src="lib/mammoth.browser.min.js"></script>
   <script type="module" src="app.js"></script>
 </head>
 <body>
-  <header>
-    <h1>Due Diligence</h1>
-    <p>Upload your syllabi. See every deadline on one calendar, color-coded by class. Answer any question about a vague date, then download a calendar file.</p>
+  <header class="topbar">
+    <a href="#home" class="brand">Due Diligence</a>
+    <div class="menu">
+      <button id="menu-button" class="menu-button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-list" aria-label="Menu">&#9776;</button>
+      <nav id="menu-list" hidden>
+        <a href="#home" data-view="home">Home</a>
+        <a href="#calendar" data-view="calendar">Calendar</a>
+        <a href="#settings" data-view="settings">Settings</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
+  <!-- ===================== Home: the pitch ===================== -->
+  <main id="view-home" class="view">
+    <section class="hero">
+      <h1>Every deadline from every syllabus, on one calendar.</h1>
+      <p>Upload your syllabi. Due Diligence finds the homework, projects and exams, flags anything vague instead of guessing, and gives you one calendar you can trust.</p>
+      <a href="#calendar" class="cta">Get started</a>
+    </section>
+
+    <section class="pitch card">
+      <h2>The problem</h2>
+      <p>Five classes means five syllabi, each with its own format and its own list of dates. Typing every assignment and exam into a calendar by hand is slow, and skipping it means finding out about a deadline the night before.</p>
+    </section>
+
+    <section class="steps">
+      <div class="card step">
+        <span class="step-n">1</span>
+        <h3>Upload your syllabi</h3>
+        <p>PDF or Word, one class or all of them at once. Each class gets its own color on one calendar.</p>
+      </div>
+      <div class="card step">
+        <span class="step-n">2</span>
+        <h3>Check what's flagged</h3>
+        <p>"Week 7" or "TBD" isn't a date. Due Diligence asks you instead of guessing, and won't export until every flagged item is answered.</p>
+      </div>
+      <div class="card step">
+        <span class="step-n">3</span>
+        <h3>Track what's coming</h3>
+        <p>Ask what's due this week or this month, and download a calendar file for Google, Apple or Outlook, with reminders if you want them.</p>
+      </div>
+    </section>
+
+    <section class="pitch card">
+      <h2>Why not just paste it into a chatbot?</h2>
+      <ul class="why-list">
+        <li><strong>It checks the AI's work in code.</strong> Every date must exist, match the weekday the syllabus names, and come from wording that's actually in your syllabus.</li>
+        <li><strong>It reads each syllabus twice.</strong> Anything only one read found is flagged for you, so a missed deadline shows up instead of quietly disappearing.</li>
+        <li><strong>It never invents a vague date.</strong> It asks you.</li>
+        <li><strong>You get a real calendar,</strong> color-coded by class, and a file you can import, not a wall of chat text.</li>
+      </ul>
+    </section>
+
+    <section class="pitch card">
+      <h2>Your data</h2>
+      <p>Your syllabus text is sent to an AI model to find the dates. Your calendar and settings are saved only in this browser, and you can clear them any time in Settings.</p>
+      <a href="#calendar" class="cta">Upload a syllabus</a>
+    </section>
+  </main>
+
+  <!-- ===================== Calendar ===================== -->
+  <main id="view-calendar" class="view" hidden>
     <section id="upload" class="card">
       <h2>1. Upload your syllabi</h2>
       <label class="drop" id="drop">
@@ -22,7 +82,7 @@
         <strong>Choose PDF or Word files</strong>
         <span>or drop them here. One or several at once.</span>
       </label>
-      <p class="note">Your syllabus text is sent to an AI model to find the dates. Nothing is saved after you close this page.</p>
+      <p class="note">Your syllabus text is sent to an AI model to find the dates. Your calendar is saved only in this browser; clear it any time in Settings.</p>
       <ul id="filelist"></ul>
     </section>
 
@@ -30,31 +90,106 @@
       <div class="side">
         <section class="card" id="flagged-card">
           <h2>2. Needs your answer <span id="flag-count" class="count"></span></h2>
-          <p class="note" id="flag-help">These items have a vague or doubtful date. Fix the date, confirm it, or delete the item.</p>
+          <p class="note" id="flag-help"></p>
           <ul id="flagged"></ul>
         </section>
         <section class="card">
           <h2>Classes</h2>
           <ul id="legend"></ul>
+          <p class="note"><a href="#settings">Rename classes in Settings</a></p>
         </section>
       </div>
 
-      <section class="card calendar-card">
-        <div class="cal-head">
-          <button id="prev" aria-label="Previous month">&larr;</button>
-          <h2 id="month-label"></h2>
-          <button id="next" aria-label="Next month">&rarr;</button>
-          <button id="add" class="secondary">+ Add event</button>
-        </div>
-        <div class="cal-grid" id="weekdays"></div>
-        <div class="cal-grid" id="calendar"></div>
+      <div class="main-col">
+        <section class="card calendar-card">
+          <div class="cal-head">
+            <button id="prev" aria-label="Previous month">&larr;</button>
+            <h2 id="month-label"></h2>
+            <button id="next" aria-label="Next month">&rarr;</button>
+            <button id="today" class="secondary">Today</button>
+            <button id="add" class="secondary">+ Add event</button>
+          </div>
+          <div class="cal-grid" id="weekdays"></div>
+          <div class="cal-grid" id="calendar"></div>
 
-        <div class="export">
-          <button id="export" disabled>3. Download calendar file</button>
-          <span id="export-note"></span>
-        </div>
-        <p class="note">To import: in Google Calendar, Settings, Import &amp; export, Import. In Apple Calendar, File, Import. In Outlook, Add calendar, Upload from file.</p>
+          <div class="export">
+            <button id="export" disabled>3. Download calendar file</button>
+            <span id="export-note"></span>
+          </div>
+          <p class="note">To import: in Google Calendar, Settings, Import &amp; export, Import. In Apple Calendar, File, Import. In Outlook, Add calendar, Upload from file. Reminders can be turned on in Settings.</p>
+        </section>
+
+        <section class="card" id="chat-card">
+          <h2>Ask about your dates</h2>
+          <div class="quick">
+            <button class="secondary small" data-quick="7">Next 7 days</button>
+            <button class="secondary small" data-quick="14">Next 2 weeks</button>
+            <button class="secondary small" data-quick="30">Next 30 days</button>
+          </div>
+          <ol id="chat-log" aria-live="polite"></ol>
+          <form id="chat-form" class="chat-form">
+            <input id="chat-input" maxlength="500" placeholder="For example: when is my next exam?" aria-label="Ask about your dates" autocomplete="off">
+            <button type="submit">Ask</button>
+          </form>
+          <p class="note">The quick buttons read your calendar directly. Typed questions send your event list (not your syllabi) to the AI, which answers only from it. The chat never changes your calendar.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== Settings ===================== -->
+  <main id="view-settings" class="view" hidden>
+    <h1 class="page-title">Settings</h1>
+    <form id="settings-form" class="settings">
+      <section class="card">
+        <h2>Appearance</h2>
+        <fieldset>
+          <legend>Theme</legend>
+          <label><input type="radio" name="theme" value="system"> Match my device</label>
+          <label><input type="radio" name="theme" value="light"> Light</label>
+          <label><input type="radio" name="theme" value="dark"> Dark</label>
+        </fieldset>
       </section>
+
+      <section class="card">
+        <h2>Calendar</h2>
+        <fieldset>
+          <legend>Week starts on</legend>
+          <label><input type="radio" name="weekStart" value="0"> Sunday</label>
+          <label><input type="radio" name="weekStart" value="1"> Monday</label>
+        </fieldset>
+        <fieldset>
+          <legend>Time format</legend>
+          <label><input type="radio" name="clock" value="12"> 12-hour (3:30 PM)</label>
+          <label><input type="radio" name="clock" value="24"> 24-hour (15:30)</label>
+        </fieldset>
+      </section>
+
+      <section class="card">
+        <h2>Calendar file</h2>
+        <label class="field">Reminder before each deadline
+          <select name="reminder">
+            <option value="0">No reminder</option>
+            <option value="60">1 hour before</option>
+            <option value="1440">1 day before</option>
+            <option value="2880">2 days before</option>
+            <option value="10080">1 week before</option>
+          </select>
+        </label>
+        <p class="note">Built into the file you download, so your calendar app reminds you. Download the file again after changing this.</p>
+      </section>
+    </form>
+
+    <section class="card">
+      <h2>Classes</h2>
+      <p class="note" id="classes-empty">No classes yet. <a href="#calendar">Upload a syllabus</a> first.</p>
+      <ul id="class-settings"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Your data</h2>
+      <p class="note">Your calendar and settings are saved only in this browser. Clearing removes every class, event and setting.</p>
+      <button id="clear-data" class="danger">Clear all my data</button>
     </section>
   </main>
 
@@ -88,7 +223,7 @@
   </dialog>
 
   <footer>
-    <a href="../">About Due Diligence</a> · <span id="cost"></span>
+    <a href="../">About the project</a> <span id="cost"></span>
   </footer>
 </body>
 </html>

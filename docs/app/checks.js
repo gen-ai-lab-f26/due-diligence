@@ -176,7 +176,8 @@ function nextDay(s) {
 }
 
 // events: [{title, date, time, type, course}]. Times are local (floating), as written in the syllabus.
-export function buildICS(events, now = new Date()) {
+// reminderMinutes: 0 for none, or how long before each event a phone should remind the student.
+export function buildICS(events, now = new Date(), { reminderMinutes = 0 } = {}) {
   const stamp = now.toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
   const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Due Diligence//Syllabus calendar//EN", "CALSCALE:GREGORIAN"];
   events.forEach((e, i) => {
@@ -192,10 +193,28 @@ export function buildICS(events, now = new Date()) {
     const summary = e.course ? `${e.course}: ${e.title}` : e.title;
     lines.push(fold(`SUMMARY:${icsText(summary)}`));
     if (e.type) lines.push(`CATEGORIES:${icsText(e.type)}`);
+    if (reminderMinutes > 0) {
+      lines.push("BEGIN:VALARM", "ACTION:DISPLAY", fold(`DESCRIPTION:${icsText(summary)}`), `TRIGGER:-PT${Math.round(reminderMinutes)}M`, "END:VALARM");
+    }
     lines.push("END:VEVENT");
   });
   lines.push("END:VCALENDAR");
   return lines.join("\r\n") + "\r\n";
+}
+
+// ---- Upcoming dates, for the chat's quick answers ----
+
+export function addDays(s, n) {
+  const [y, m, d] = s.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
+}
+
+// Events dated from `today` through the next `days` days (today counts as day 1), in order.
+export function upcoming(events, today, days) {
+  const end = addDays(today, days); // exclusive
+  return events
+    .filter((e) => isRealDate(e.date) && e.date >= today && e.date < end)
+    .sort((a, b) => (a.date + (a.time || "99:99")).localeCompare(b.date + (b.time || "99:99")));
 }
 
 export { WEEKDAYS };

@@ -4,7 +4,7 @@
 // a table schedule with no year, curly quotes, a vague item, and a deadline with a weekday.
 
 import assert from "node:assert/strict";
-import { checkEvents, mergeReads, exportBlockers, buildICS, isRealDate } from "../docs/app/checks.js";
+import { checkEvents, mergeReads, exportBlockers, buildICS, isRealDate, upcoming, addDays } from "../docs/app/checks.js";
 
 const SYLLABUS = `ECON 101: Intro to Economics, Fall 2026
 Class Meets: Thursday, 3:30 to 4:45 PM
@@ -147,6 +147,26 @@ check("two reads: two different items on the same day stay separate", () => {
 check("two reads: if one read failed, everything is flagged to check", () => {
   const merged = mergeReads([ok()], []);
   assert.ok(merged.every((m) => m.one_read));
+});
+
+check("calendar file reminders: added when chosen, absent when not", () => {
+  const ev = [{ title: "Midterm", date: "2026-10-15", time: null, type: "exam", course: "ECON 101" }];
+  const withAlarm = buildICS(ev, new Date("2026-12-06T12:00:00Z"), { reminderMinutes: 1440 });
+  assert.ok(withAlarm.includes("BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:ECON 101: Midterm\r\nTRIGGER:-PT1440M\r\nEND:VALARM"));
+  assert.ok(!buildICS(ev, new Date()).includes("VALARM"));
+});
+
+check("upcoming: next 7 days includes today, excludes day 8, past and undated items, in order", () => {
+  const ev = [
+    { title: "day 8", date: "2026-12-14" },
+    { title: "today late", date: "2026-12-07", time: "23:00" },
+    { title: "today early", date: "2026-12-07", time: "09:00" },
+    { title: "day 7 no time", date: "2026-12-13", time: null },
+    { title: "yesterday", date: "2026-12-06" },
+    { title: "no date", date: null },
+  ];
+  assert.deepEqual(upcoming(ev, "2026-12-07", 7).map((e) => e.title), ["today early", "today late", "day 7 no time"]);
+  assert.equal(addDays("2026-12-28", 7), "2027-01-04");
 });
 
 console.log(`\nAll ${passed} checks passed.`);
