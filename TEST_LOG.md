@@ -41,7 +41,7 @@ Log as you go. A check you ran beats a check you planned. Never invent a result,
 
 - **Tested on one real syllabus so far.** Every live result above comes from a single Fall 2026 course syllabus; other formats (long schedule tables, multi-section courses) haven't been tried yet.
 - **The AI doesn't list the same items every run.** Reading twice and flagging one-read items catches most misses (section 4), but an item both reads miss would still be missing. That's why section 9 of `INTENT.md` asks the student what's missing.
-- **Old syllabi aren't detected.** A past-semester syllabus is added as if it were current (found by outside tester 2), because the date checks only compare dates within the same syllabus.
+- **No warning for an outdated syllabus.** If a student uploads an old syllabus by mistake, its dates are added without a warning. (An outside tester uploaded past-semester syllabi on purpose, and their dates were placed correctly.)
 - **Recurring items don't fit one date.** "Short in-class writing assignments each week" comes back as one flagged item with no date; the student has to delete it or add the dates by hand.
 - **Scanned PDFs can't be read.** If a PDF is a picture of text, the page says it found no readable text.
 - **Old Word files (.doc) aren't supported,** only .docx and PDF.
