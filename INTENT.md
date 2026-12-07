@@ -6,10 +6,8 @@ Keep it to one page. Write it first, then update it when testing changes your mi
 
 ## 1. Who is it for?
 
-*A real person or group you can put the prototype in front of before December 8. Not "students" or "busy professionals."*
-
-- **The person:** A college student taking five classes who loses track of deadlines scattered across different syllabi and course sites. [Name the specific classmate or roommate]
-- **How you'll reach them to test:** [How you'll reach them]
+- **The person:** My roommate, JP, a college student juggling several classes whose deadlines are scattered across different syllabi.
+- **How you'll reach them to test:** In person, using JP's own syllabi from this semester, with no coaching.
 
 ## 2. Their workflow today, and with your product
 
@@ -18,19 +16,13 @@ Keep it to one page. Write it first, then update it when testing changes your mi
 
 ## 3. Your core claim
 
-*One sentence a tester could prove wrong.*
-
 Due Diligence gets every dated deadline in a syllabus into a calendar faster than typing them by hand, and never silently drops or guesses a vague one.
 
 ## 4. Why not just use a plain AI chat?
 
-*What your product does that pasting the problem into ChatGPT, Claude or Gemini does not.*
-
 It handles several syllabi at once, checks every date in code instead of trusting the model, flags vague dates instead of inventing them, shows everything on one calendar color-coded by class, and outputs a real calendar file instead of a chat reply.
 
 ## 5. Where a person checks the AI
-
-*The step where a person reviews or approves before anything is sent, spent, saved or published.*
 
 The student reviews the events on the calendar view, where vague or uncertain dates are flagged, and fixes or deletes each flagged one. Export stays blocked until they do.
 
@@ -50,14 +42,15 @@ The student reviews the events on the calendar view, where vague or uncertain da
 
 *Where they are, and how you'd reach them.*
 
+My first 50 users are NYU students in the first week of a new semester, when every syllabus has just been posted and they're setting up their calendars. That's why I'd launch the week before spring classes start in late January, not mid-semester: it's the one moment every student has a fresh stack of syllabi. I'd start closest to home. About 10 would come from my roommate JP and then my dorm floor, in person, sitting with each of them for their first upload. About 20 would come from my classes, through a short demo post with the Product Page link in each class GroupMe, plus asking this class to try it on their spring syllabi. The last 20 or so would come from student clubs I'm in, such as the Product Management Club, with a two-minute demo at a meeting and then the link in the club's group chat.
+
+The pitch is simple: it's free, takes under a minute per syllabus, and needs no account. I'd know it's working by counting how many people download a calendar file, and by asking the first ten whether they'd use it again next semester.
+
 ## 8. Not building (yet)
 
 - A connection to course sites
 - Connecting to Google Calendar and exporting events there (step 2; for now it downloads a calendar file instead)
--
 
 ## 9. Riskiest assumption
-
-*The one thing that sinks the product if it's wrong. Test it first.*
 
 That a student's deadlines actually live in their syllabi, and that the vague ones are few enough that fixing them by hand still saves time. Test: run one real syllabus, check every extracted date against the syllabus itself, then ask the student whether the calendar is missing anything they know is due.
