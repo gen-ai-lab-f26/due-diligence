@@ -31,7 +31,7 @@ For a college student taking five classes: Due Diligence turns their syllabi (PD
 
 ## Evidence
 
-Baseline: a plain AI chat ([which chatbot and model]), asked to "list every deadline in this syllabus with its date and time." The full log is in [TEST_LOG.md](https://github.com/gen-ai-lab-f26/due-diligence/blob/main/TEST_LOG.md).
+Baseline: a plain AI chat (ChatGPT), asked to "list every deadline in this syllabus with its date and time." The full log is in [TEST_LOG.md](https://github.com/gen-ai-lab-f26/due-diligence/blob/main/TEST_LOG.md).
 
 | Check | Baseline | Due Diligence |
 | --- | --- | --- |
@@ -81,4 +81,4 @@ What shipped: a web app where a student uploads one or more syllabi (PDF or Word
 
 Nevan Samaraweera (solo): [what you owned].
 
-Models and tools used: Claude Haiku 5.5 (`anthropic/claude-haiku-5.5`) through OpenRouter for reading syllabi and the chat; Cloudflare Workers to hold the API key; GitHub Pages for hosting; pdf.js and mammoth to read PDF and Word files in the browser; Claude Code as the coding agent; [the chatbot used for the baseline].
+Models and tools used: Claude Haiku 5.5 (`anthropic/claude-haiku-5.5`) through OpenRouter for reading syllabi and the chat; Cloudflare Workers to hold the API key; GitHub Pages for hosting; pdf.js and mammoth to read PDF and Word files in the browser; Claude Code as the coding agent; ChatGPT for the baseline comparison.
