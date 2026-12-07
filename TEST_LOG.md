@@ -6,18 +6,18 @@ Log as you go. A check you ran beats a check you planned. Never invent a result,
 
 *The easy option your product has to beat: doing it by hand, or pasting it into a plain AI chat.*
 
-- **Baseline we used:**
-- **Model or tool:**
+- **Baseline we used:** Pasting the same syllabus into a plain AI chat with the prompt: "List every deadline in this syllabus (homework, projects, papers, quizzes, exams, presentations) with its date and time." Run once on the real syllabus and once on the synthetic break-it syllabus (check 5), on 2026-12-07, each in a fresh chat.
+- **Model or tool:** ChatGPT
 
 ## 2. Checks (at least five, one meant to break it)
 
 | # | Check | Input | Baseline result | Our result | Notes |
 | --- | --- | --- | --- | --- | --- |
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | Meant to break it: | | | | |
+| 1 | Finds every dated deadline | Real Fall 2026 syllabus (Word file) | **Pass.** Found both: presentation choices Sep 3 and the final paper Dec 14, 9:30 AM. | **Pass.** Both on the calendar in 3 of 3 live runs after the fix in section 4 (in one run, one read missed Sep 3 and it was kept and flagged). | Before the fix, one run silently dropped Sep 3 (section 4). |
+| 2 | A vague item is flagged, not guessed | Same syllabus: "short in-class writing assignments relating to the materials for that week," no dates | **Partial.** Listed in-class writing under every class date, with a note that "individual prompts and submission times are not explicitly provided." | **Pass.** One item with no date, flagged with a question for the student, in every live run. Export blocked until the student answers or deletes it. | The syllabus says only that the format is "still under consideration." |
+| 3 | Adds nothing that isn't in the syllabus | Same syllabus | **Partial.** Details checked against the syllabus were right (page length, font, margins, 10 to 15 minute presentations), but it wrote "9:30 AM EST"; the syllabus gives no time zone. | **Pass.** Every item's quoted wording was found in the syllabus text (17 of 17 in two runs); anything not found would be flagged as possibly made up. | |
+| 4 | Ends up in a calendar | Same syllabus | **Fail.** Tables of text; the student still types each date into a calendar by hand. | **Pass.** Downloads an .ics file (one event per item, optional reminders) once flags are resolved. | File format checked in code (`tests/check.mjs`); not yet imported into Google Calendar by a person. |
+| 5 | Meant to break it: tricky dates | **Synthetic** syllabus we made up (`tests/tricky-syllabus.txt`): a deadline hidden in the policy paragraph, a weekday that doesn't match its date, a date written 10/22, a "Week 9" item, a "TBD" item, and a final exam with the wrong year (2025) | **Pass.** Found all 7, including the hidden Sep 25 topic email. Listed as needing confirmation: the wrong weekday, the midterm falling on a Thursday when class meets Mon/Wed, the wrong year (kept 2025 as written), and both vague items. Filled in quiz and midterm times from the regular class hours, marked as inferred. | **Pass.** All 7 items found, including the hidden Sep 25 topic email. Flagged: wrong weekday (Oct 13, 2026 is a Tuesday, not a Monday), both vague items, and the wrong-year final. Export blocked by 6 of 8 items. | The two reads disagreed on the final: one kept 2025, the other changed it to 2026. Both showed as flagged items, so the student sees two "Final exam" entries to sort out. Cost $0.0023 for both reads. **The plain chat did as well at spotting the traps, and handled the wrong year more cleanly (one entry, kept as written, marked for confirmation).** It still gave text only, with nothing stopping the student from skipping the warnings. |
 
 ## 3. Outside testers (2–3, no coaching)
 
@@ -39,6 +39,17 @@ Log as you go. A check you ran beats a check you planned. Never invent a result,
 ## 5. Known limits
 
 *What it still can't do, or does badly. Say it before someone else finds it.*
+
+- **Tested on one real syllabus so far.** Every live result above comes from a single Fall 2026 course syllabus; other formats (long schedule tables, multi-section courses) haven't been tried yet.
+- **The AI doesn't list the same items every run.** Reading twice and flagging one-read items catches most misses (section 4), but an item both reads miss would still be missing. That's why section 9 of `INTENT.md` asks the student what's missing.
+- **Recurring items don't fit one date.** "Short in-class writing assignments each week" comes back as one flagged item with no date; the student has to delete it or add the dates by hand.
+- **Scanned PDFs can't be read.** If a PDF is a picture of text, the page says it found no readable text.
+- **Old Word files (.doc) aren't supported,** only .docx and PDF.
+- **Syllabi over 60,000 characters are refused.** The real syllabus was 29,104 characters as PDF text, but its raw Word table text was 67,040.
+- **Times have no time zone.** Times are put in the calendar file exactly as the syllabus writes them, in the calendar app's local time.
+- **Chat answers write times in 24-hour format** even when the 12-hour setting is on; the calendar and quick buttons follow the setting.
+- **The calendar is saved in one browser only.** Another device or browser starts empty, and clearing browser data removes it.
+- **The Worker's address is public.** It only accepts requests from our two web addresses and localhost, but a determined person could still call it; the credit limit on the OpenRouter key caps what that could cost.
 
 ## Build checks
 
