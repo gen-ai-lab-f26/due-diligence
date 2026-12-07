@@ -6,8 +6,8 @@ Log as you go. A check you ran beats a check you planned. Never invent a result,
 
 *The easy option your product has to beat: doing it by hand, or pasting it into a plain AI chat.*
 
-- **Baseline we used:**
-- **Model or tool:**
+- **Baseline we used:** Pasting the same syllabus into a plain AI chat with the prompt: "List every deadline in this syllabus (homework, projects, papers, quizzes, exams, presentations) with its date and time." [Results pending]
+- **Model or tool:** [Which chatbot and model]
 
 ## 2. Checks (at least five, one meant to break it)
 
@@ -39,6 +39,17 @@ Log as you go. A check you ran beats a check you planned. Never invent a result,
 ## 5. Known limits
 
 *What it still can't do, or does badly. Say it before someone else finds it.*
+
+- **Tested on one real syllabus so far.** Every live result above comes from a single Fall 2026 course syllabus; other formats (long schedule tables, multi-section courses) haven't been tried yet.
+- **The AI doesn't list the same items every run.** Reading twice and flagging one-read items catches most misses (section 4), but an item both reads miss would still be missing. That's why section 9 of `INTENT.md` asks the student what's missing.
+- **Recurring items don't fit one date.** "Short in-class writing assignments each week" comes back as one flagged item with no date; the student has to delete it or add the dates by hand.
+- **Scanned PDFs can't be read.** If a PDF is a picture of text, the page says it found no readable text.
+- **Old Word files (.doc) aren't supported,** only .docx and PDF.
+- **Syllabi over 60,000 characters are refused.** The real syllabus was 29,104 characters as PDF text, but its raw Word table text was 67,040.
+- **Times have no time zone.** Times are put in the calendar file exactly as the syllabus writes them, in the calendar app's local time.
+- **Chat answers write times in 24-hour format** even when the 12-hour setting is on; the calendar and quick buttons follow the setting.
+- **The calendar is saved in one browser only.** Another device or browser starts empty, and clearing browser data removes it.
+- **The Worker's address is public.** It only accepts requests from our two web addresses and localhost, but a determined person could still call it; the credit limit on the OpenRouter key caps what that could cost.
 
 ## Build checks
 

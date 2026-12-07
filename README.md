@@ -1,10 +1,23 @@
-# [Product name]
+# Due Diligence
 
-> **One line:** [Who is it for, and what job does it do for them?]
+> **One line:** For a college student taking five classes: upload your syllabi (PDF or Word) and get every deadline on one color-coded calendar, with vague dates flagged instead of guessed, then download a calendar file.
 
-- **Team:** [Names]
-- **Product Page:** `https://gen-ai-lab-f26.github.io/[your-repo]/`
-- **Live app or demo:** [Link, if you have one]
+- **Team:** Nevan Samaraweera (solo)
+- **Product Page:** `https://gen-ai-lab-f26.github.io/due-diligence/`
+- **Live app:** `https://gen-ai-lab-f26.github.io/due-diligence/app/`
+
+## How it works
+
+![How a syllabus becomes a calendar](docs/architecture.svg)
+
+1. The student uploads one or more syllabi. The page reads the text in the browser (pdf.js for PDF, mammoth for Word).
+2. The page sends each syllabus to a Cloudflare Worker twice at once. The Worker holds the OpenRouter key as a secret, so it never appears in the page or this repo.
+3. The model (`anthropic/claude-haiku-5.5` through OpenRouter) returns each dated item with the syllabus wording it came from.
+4. Code checks the AI's work: dates must exist and match their weekday, quotes must really be in the syllabus, and anything only one of the two reads found is flagged. Vague dates are flagged, never guessed.
+5. The student fixes or confirms every flagged item. Only then can they download a calendar file (.ics), with optional reminders.
+6. A chat box answers "what's due in the next week or month" from the calendar in code; typed questions send only the event list to the AI.
+
+More detail: the diagram above, [`worker/SETUP.md`](./worker/SETUP.md) for the Worker, and [`TEST_LOG.md`](./TEST_LOG.md) for what testing showed.
 
 ## Start here
 
@@ -47,6 +60,10 @@ Clone this repo into your cube or onto your laptop, start your agent (Pi, Claude
 | [`INTENT.md`](./INTENT.md) | Your one-page product brief | Yes |
 | [`TEST_LOG.md`](./TEST_LOG.md) | Baseline, five checks, testers, fixes | Yes |
 | [`AGENTS.md`](./AGENTS.md) | The rules your agent reads first | |
+| [`docs/app/`](./docs/app/) | The app: one page, plain HTML and JavaScript (`app.js`), the date checks (`checks.js`) and the PDF and Word readers (`lib/`) | |
+| [`worker/`](./worker/) | The Cloudflare Worker that holds the OpenRouter key and calls the model, with setup steps | |
+| [`tests/check.mjs`](./tests/check.mjs) | Automated checks for the date checks and the calendar file | |
+| [`docs/architecture.svg`](./docs/architecture.svg) | Diagram of how the app, the Worker and the model work together | |
 | [`.env.example`](./.env.example) | Where API keys go. Your real `.env` stays off GitHub. | |
 
 The [Final Project brief](https://www.icerynk.com/c/fa26-tech-ub-41-7w2-001/content/final-project-ai-product-and-demo) in Icerynk has the rubric and the submission box.
@@ -54,12 +71,30 @@ The [Final Project brief](https://www.icerynk.com/c/fa26-tech-ub-41-7w2-001/cont
 ## Working from your cube or laptop
 
 ```bash
-git clone https://github.com/gen-ai-lab-f26/<your-repo>.git
-cd <your-repo>
+git clone https://github.com/gen-ai-lab-f26/due-diligence.git
+cd due-diligence
 ```
 
 Pull before you start (`git pull`), commit when something works, and push when you're done (`git push`). Pushing from your cube asks for your GitHub username and a password: use a personal access token (GitHub → Settings → Developer settings → Personal access tokens), never your GitHub password. Treat the token like a password and keep it out of the repo.
 
 ## Running it
 
-[Ask your agent to write the exact install and run commands here and in `AGENTS.md`.]
+Nothing to install for the app itself. To run it on your own machine:
+
+```bash
+cd docs
+```
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000/app/. The Worker accepts requests from this address, so the AI works locally too.
+
+To run the automated checks (needs Node 18 or later):
+
+```bash
+node tests/check.mjs
+```
+
+The Worker runs on Cloudflare, not in this repo's code path. To set it up or update it, follow [`worker/SETUP.md`](./worker/SETUP.md). The OpenRouter key lives only in Cloudflare as a secret, never in this repo.
