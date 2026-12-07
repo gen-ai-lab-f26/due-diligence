@@ -79,6 +79,4 @@ What shipped: a web app where a student uploads one or more syllabi (PDF or Word
 
 ## Who did what
 
-Nevan Samaraweera (solo): [what you owned].
-
 Models and tools used: Claude Haiku 5.5 (`anthropic/claude-haiku-5.5`) through OpenRouter for reading syllabi and the chat; Cloudflare Workers to hold the API key; GitHub Pages for hosting; pdf.js and mammoth to read PDF and Word files in the browser; Claude Code as the coding agent; ChatGPT for the baseline comparison.
