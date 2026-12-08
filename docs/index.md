@@ -9,7 +9,7 @@ For a college student taking five classes: Due Diligence turns their syllabi (PD
 
 ## Who it's for
 
-**The person:** A college student taking five classes who loses track of deadlines scattered across different syllabi and course sites. [Name the specific classmate or roommate you will test with before December 8.]
+**The person:** My roommate, JP, a college student juggling several classes whose deadlines are scattered across different syllabi.
 
 **Today:** They read each syllabus PDF and type every assignment and exam into a calendar by hand, or don't.
 
@@ -17,9 +17,9 @@ For a college student taking five classes: Due Diligence turns their syllabi (PD
 
 ## See it work
 
-![Replace demo.png with a screenshot or GIF of your product running on a real case](demo.png)
+<video src="demo.mp4" poster="demo.png" controls preload="metadata" style="width:100%;max-width:960px"></video>
 
-[Watch our 90-second demo video](https://example.com) (add the link before December 8)
+[Watch the demo video](demo.mp4) (about 2 minutes) if it doesn't play above.
 
 ## How it works
 
@@ -45,7 +45,7 @@ On the break-it syllabus, the plain chat spotted the traps as well as we did, an
 
 ### Outside testers
 
-[What two or three people outside your team did when you handed it over without coaching, and where they got stuck.]
+Two roommates, Rayaan and JP, both college seniors, tried it on their own syllabi on December 6 and 7. I handed it over without coaching and stayed quiet. Both uploaded PDFs of their syllabi, answered the flagged dates, and asked follow-up questions in the chat box. Along the way, one switched to dark mode and cleared his data with the clear-data button; the other changed the class colors and downloaded the calendar file to his laptop. The second also uploaded some syllabi from past semesters, and the app placed those dates correctly in their own months and years. Neither got stuck anywhere, both finished every step without help, and both said they would use it in real life. Nothing changed from these sessions: their feedback matched improvements already planned or listed under "Not building (yet)."
 
 ### What broke, and what we changed
 
@@ -59,23 +59,31 @@ The AI didn't list the same items every time it read a syllabus. In one run on a
 
 ## Our call
 
-**[Ready for real users / Needs another round / Stop here]**
+**Almost ready for real users: a few small fixes first.**
 
-[Two or three sentences on why, pointing to your evidence.]
+Due Diligence already does the core job. It found every dated deadline in a real syllabus, flagged vague items instead of guessing, added nothing that wasn't in the syllabus, and blocked the download until every flag was answered. When the AI silently dropped a real deadline in testing, reading each syllabus twice fixed it: in three live runs since, that deadline was on the calendar every time. Both outside testers finished every step without help and said they would use it for real.
+
+Before handing it to real students, a few fixes come first:
+
+- **Test more syllabi.** Every live result so far comes from one real course syllabus. Long schedule tables and multi-section courses still need to be tried.
+- **Handle recurring deadlines.** "Every Friday" items come back as one flagged item with no date, so the student has to add each date by hand.
+- **Small polish.** Warn when a syllabus looks like it's from a past semester, and make the chat follow the 12-hour time setting.
+
+None of these change how the product works. They make it dependable across more real syllabi, which is the last step before students rely on it for deadlines that count.
 
 ## Build log
 
 ### Ideation & build studio · November 24
 
-[Your initial idea, repo setup, what you started building, and what you learned in class.]
+Picked the idea: one calendar of every deadline from a student's syllabi, built around flagging vague dates ("Week 7," "TBD") instead of guessing them. Checked what already exists and decided to focus on catching what existing tools get wrong. In class, learned the Git workflow this project uses: commits as save points, pull before push, reverting a bad commit without rewriting history, and keeping API keys in `.env` and off GitHub.
 
 ### Build studio · December 1
 
-[What changed, and what your outside testers found.]
+Locked the scope: syllabi in, one reviewable calendar out, with no Brightspace connection and no direct Google Calendar sync yet. Planned the safeguards: export stays blocked until every flagged date is answered, and the riskiest assumption to test is that a student's deadlines actually live in their syllabi. Planned how to run uncoached tests: give the tester a goal, stay quiet, and write down what they do. The repo and first working version followed on December 5 and 6: the Cloudflare Worker, date checks in code, the app page and the read-twice fix for dropped deadlines.
 
 ### Final demo · December 8
 
-What shipped: a web app where a student uploads one or more syllabi (PDF or Word), the AI reads each one twice through a Cloudflare Worker that keeps the API key secret, and code checks every date before it lands on a color-coded calendar. Flagged dates must be answered before the calendar file can be downloaded. It also has a chat box for upcoming dates, dark mode and other settings, and saves the calendar in the browser. [What you would do next.]
+What shipped: a web app where a student uploads one or more syllabi (PDF or Word), the AI reads each one twice through a Cloudflare Worker that keeps the API key secret, and code checks every date before it lands on a color-coded calendar. Flagged dates must be answered before the calendar file can be downloaded. It also has a chat box for upcoming dates, dark mode and other settings, and saves the calendar in the browser. Two roommates tested it on their own syllabi with no coaching, and both finished every step without help. Next: test it on more real syllabi, turn recurring deadlines like "every Friday" into repeating events, warn when a syllabus looks like it's from a past semester, then connect directly to Google Calendar.
 
 ## Who did what
 
