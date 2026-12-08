@@ -75,7 +75,7 @@ None of these change how the product works. They make it dependable across more 
 
 ### Ideation & build studio · November 24
 
-Picked the idea: one calendar of every deadline from a student's syllabi, built around flagging vague dates ("Week 7," "TBD") instead of guessing them. Checked what already exists (apps like Sylly already turn syllabi into calendars) and decided to focus on catching what they get wrong. In class, learned the Git workflow this project uses: commits as save points, pull before push, reverting a bad commit without rewriting history, and keeping API keys in `.env` and off GitHub.
+Picked the idea: one calendar of every deadline from a student's syllabi, built around flagging vague dates ("Week 7," "TBD") instead of guessing them. Checked what already exists and decided to focus on catching what existing tools get wrong. In class, learned the Git workflow this project uses: commits as save points, pull before push, reverting a bad commit without rewriting history, and keeping API keys in `.env` and off GitHub.
 
 ### Build studio · December 1
 
